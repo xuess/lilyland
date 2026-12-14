@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
-import { icon, starSvg } from '../core/icons.js';
+import { icon } from '../core/icons.js';
 import { createCharacter, CHARACTERS } from '../core/characters.js';
 import { createGreatTree } from '../core/bigprops.js';
 import {
