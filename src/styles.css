@@ -891,6 +891,14 @@ b { font-weight: 900; }
   padding-top: 12px;
   border-top: 1px dashed rgba(190, 160, 115, .28);
 }
+.intro-anywhere {
+  flex: none;
+  margin-top: 7px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #b39c80;
+  pointer-events: none;
+}
 .intro-card .intro-badge { display: inline-flex; align-items: center; gap: 7px; background: #fff1c5; color: #a8782e; border-radius: 999px; padding: 5px 14px; font-size: 11px; letter-spacing: 2px; font-family: var(--display); margin-bottom: 12px; }
 .intro-card .intro-portrait {
   width: 106px; height: 106px; border-radius: 50%;

@@ -14,7 +14,7 @@ import { Sparkles, FloatingHearts } from '../core/particles.js';
 const BPM = 100;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
-const INTRO_BARS = 2;
+const INTRO_BARS = 1;
 const CHART_BARS = 14;
 const OUTRO_BARS = 2;
 const TOTAL_BARS = INTRO_BARS + CHART_BARS + OUTRO_BARS;
@@ -363,6 +363,7 @@ export class RhythmGame extends MiniGame {
     const ctx = audio.ctx;
     const usable = audio.ready && ctx && ctx.state === 'running';
     this.audioClock = !!usable;
+    this.timeBase = usable ? 'audio' : 'perf';
     this.songStart = (usable ? ctx.currentTime : performance.now() / 1000) + 1.0;
     this.chartStart = this.songStart + INTRO_BARS * BAR;
     this.songEnd = this.songStart + this.totalBars * BAR;
@@ -437,9 +438,14 @@ export class RhythmGame extends MiniGame {
   }
 
   songTime() {
-    const usable = this.audioClock && audio.ctx && audio.ctx.state === 'running';
-    const now = usable ? audio.ctx.currentTime : performance.now() / 1000;
-    return now - this.songStart;
+    // Absolute timeline (same base as songStart / chartStart / chart.time).
+    // Earlier this subtracted songStart while every chart timestamp was still
+    // absolute, which made the countdown and notes wait for songStart seconds.
+    // One time base is kept for the whole song, so a brief audio suspension
+    // (iPad audio interruption) pauses the song instead of desyncing it.
+    const ctx = audio.ctx;
+    if (this.timeBase === 'audio' && ctx) return ctx.currentTime;
+    return performance.now() / 1000;
   }
 
   scheduleAudio() {
@@ -487,7 +493,7 @@ export class RhythmGame extends MiniGame {
         audio.noise(time + i * BEAT * 0.5, 0.04, i % 2 ? 0.009 : 0.017, bus, { freq: 5600, type: 'highpass', send: 0.01 });
       }
     } else if (intro) {
-      if (barIndex === 1) {
+      if (barIndex === INTRO_BARS - 1) {
         for (let i = 0; i < 4; i++) audio.instrument('marimba', midi(84), time + i * BEAT, 0.22, 0.035, bus);
       }
     }
@@ -637,7 +643,7 @@ export class RhythmGame extends MiniGame {
       const untilChart = this.chartStart - st;
       if (untilChart > 0.05) {
         let val;
-        if (untilChart > 3 * BEAT + 1.0) val = '准备～';
+        if (untilChart > 2 * BEAT + 1.0) val = '准备～';
         else if (untilChart > 0.9) val = String(Math.max(1, Math.ceil((untilChart - 0.9) / BEAT)));
         else val = '开始!';
         if (val !== this.countdownValue) {

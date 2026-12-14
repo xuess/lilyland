@@ -169,15 +169,12 @@ export class MiniGame {
           <button class="btn ghost small" data-intro-back>先回乐园</button>
           <button class="btn green" data-intro-start>${icon('play')} ${startLabel}</button>
         </div>
+        <div class="intro-anywhere">点卡片任意位置也可以开始</div>
       </div>`;
     this.layer.appendChild(scrim);
     const plain = String(description || this.meta.subtitle).replace(/<[^>]+>/g, '');
     audio.speak(plain, { pitch: ui.meta(this.meta.character).pitch, rate: 0.93 });
-    scrim.querySelector('[data-intro-back]').addEventListener('click', () => {
-      this.introOpen = false;
-      this.goBack();
-    });
-    scrim.querySelector('[data-intro-start]').addEventListener('click', () => {
+    const begin = () => {
       if (this.started) return;
       this.started = true;
       this.introOpen = false;
@@ -188,6 +185,28 @@ export class MiniGame {
       scrim.style.transform = 'scale(1.02)';
       setTimeout(() => { try { scrim.remove(); } catch (e) { /* ignore */ } }, 280);
       onStart?.();
+    };
+    let downX = null;
+    let downY = null;
+    scrim.addEventListener('pointerdown', (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+    });
+    scrim.querySelector('[data-intro-back]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.introOpen = false;
+      this.goBack();
+    });
+    scrim.querySelector('[data-intro-start]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      begin();
+    });
+    // Tapping anywhere else on the card (or the backdrop) starts too. Buttons
+    // such as the difficulty pills keep their own behaviour.
+    scrim.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, select, textarea, [data-diff], [data-pairs]')) return;
+      if (downX != null && downY != null && Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+      begin();
     });
     this.introScrim = scrim;
   }
