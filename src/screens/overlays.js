@@ -46,7 +46,7 @@ export function openSettings(app, { onChanged = null } = {}) {
       <button class="btn green small" data-close>知道啦</button>
     </div>
   `, {
-    className: 'narrow',
+    className: 'narrow settings-card',
     onClose: () => { if (onChanged) onChanged(); },
   });
   m.card.querySelectorAll('[data-setting]').forEach((btn) => {
@@ -165,7 +165,7 @@ export function openCollection(app) {
     <div class="modal-actions">
       <button class="btn green small" data-close>合上收藏册</button>
     </div>
-  `, { className: 'wide' });
+  `, { className: 'wide collection-card' });
   m.card.querySelector('[data-close]').addEventListener('click', () => m.close());
   m.card.querySelector('[data-collect-starlight]')?.addEventListener('click', () => {
     if (total < 6) {

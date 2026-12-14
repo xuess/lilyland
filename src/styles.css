@@ -790,6 +790,38 @@ b { font-weight: 900; }
 .map-bonus-text b { font-family: var(--display); font-weight: 400; font-size: 17px; letter-spacing: 1px; }
 .map-bonus-text i { font-style: normal; font-size: 10px; color: #c9b58f; letter-spacing: .5px; }
 .map-bonus-go { font-family: var(--display); font-size: 13px; background: #ffd15c; color: #6f4a1c; border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+@media (max-height: 900px) {
+  .map-card, .collection-card { padding: 18px 22px 16px; }
+  .map-card .modal-head, .collection-card .modal-head { margin-bottom: 10px; }
+  .map-card .modal-head h2, .collection-card .modal-head h2 { font-size: 30px; }
+  .map-card .modal-head p, .collection-card .modal-head p { margin-top: 3px; font-size: 12px; }
+  .map-canvas { min-height: 0; padding: 12px 14px; }
+  .map-nodes { min-height: 0; gap: 4px 8px; }
+  .map-node { padding: 4px 2px; gap: 3px; }
+  .map-node .map-face { width: 54px; height: 54px; }
+  .map-node .map-name { font-size: 12px; }
+  .map-node .map-sub { font-size: 9px; }
+  .map-node .map-go { font-size: 9px; padding: 2px 8px; }
+  .map-legend { margin-top: 8px; font-size: 10px; }
+  .map-bonus { margin-top: 10px; padding: 7px 12px; gap: 8px; }
+  .map-bonus-ic { font-size: 24px; }
+  .map-bonus-text b { font-size: 15px; }
+  .map-bonus-text i { font-size: 9px; }
+  .map-bonus-go { font-size: 11px; padding: 4px 10px; }
+  .map-card .modal-actions { margin-top: 12px; }
+  .collection-grid { gap: 8px; }
+  .collect-sticker { padding: 8px 6px 9px; }
+  .collect-sticker .sticker-face { width: 62px; height: 62px; border-radius: 14px; }
+  .collect-sticker .sticker-name { font-size: 14px; margin-top: 4px; }
+  .collect-sticker .sticker-desc { font-size: 9px; }
+  .collect-sticker .sticker-star { width: 18px; height: 18px; top: 5px; right: 5px; }
+  .collection-extra { margin-top: 12px; gap: 8px; }
+  .collect-art .art-img { height: 86px; }
+  .collect-art .art-label { padding: 6px 9px; font-size: 12px; }
+  .collection-note { margin-top: 10px; font-size: 10px; }
+  .collection-card .modal-actions, .map-card .modal-actions { margin-top: 12px; }
+  .collection-card .modal-actions .btn, .map-card .modal-actions .btn { min-height: 38px; font-size: 14px; padding: 6px 18px 8px; }
+}
 .collection-note { text-align: center; margin-top: 14px; font-size: 11px; color: #aa9580; }
 
 /* settings */
@@ -804,6 +836,22 @@ b { font-weight: 900; }
 .parent-note { margin-top: 16px; padding: 14px 18px; border-radius: 16px; background: rgba(143, 194, 112, .12); border: 1px dashed rgba(104, 152, 79, .3); font-size: 11px; line-height: 1.7; color: #7f8d6b; }
 .parent-note b { color: #5f7e4d; font-weight: 700; }
 .settings-reset { margin-top: 14px; text-align: center; }
+@media (max-height: 900px) {
+  .settings-card { padding: 18px 22px 14px; }
+  .settings-card .modal-head { margin-bottom: 10px; }
+  .settings-card .modal-head h2 { font-size: 28px; }
+  .settings-card .modal-head p { display: none; }
+  .settings-card .settings-rows { gap: 6px; }
+  .settings-card .setting-row { padding: 8px 12px; border-radius: 14px; }
+  .settings-card .setting-row .setting-text b { font-size: 15px; }
+  .settings-card .setting-row .setting-text span { font-size: 10px; }
+  .settings-card .switch { width: 50px; height: 28px; }
+  .settings-card .switch::after { width: 22px; height: 22px; }
+  .settings-card .switch.on::after { transform: translateX(22px); }
+  .settings-card .parent-note { margin-top: 8px; padding: 8px 12px; font-size: 10px; line-height: 1.5; }
+  .settings-card .settings-reset { margin-top: 8px; }
+  .settings-card .modal-actions { margin-top: 10px; }
+}
 
 /* ---------- game intro / result ---------- */
 .intro-scrim, .result-scrim {
