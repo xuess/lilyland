@@ -5,6 +5,7 @@ import { PaintGame } from './paint.js';
 import { PuzzleGame } from './puzzle.js';
 import { BuildGame } from './build.js';
 import { RaceGame } from './race.js';
+import { StarlightGame } from './starlight.js';
 
 export { GAMES, GAME_ORDER };
 
@@ -33,7 +34,8 @@ const FACTORIES = {
   puzzle: PuzzleGame,
   build: BuildGame,
   race: RaceGame,
+  starlight: StarlightGame,
 };
-for (const id of GAME_ORDER) {
+for (const id of Object.keys(GAMES)) {
   if (GAMES[id]) GAMES[id].factory = FACTORIES[id] || PlaceholderGame;
 }

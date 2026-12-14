@@ -202,7 +202,7 @@ export class App {
     try {
       await this.startTitle();
       const gameId = this.params.get('game');
-      if (gameId && GAME_ORDER.includes(gameId)) {
+      if (gameId && GAMES[gameId]) {
         this.curtain?.classList.remove('on');
         this.bootEl?.classList.add('gone');
         await wait(450);
@@ -363,6 +363,17 @@ export class App {
       }
       if (this.current?.entered) this.current?.resize?.(w, h);
     }
+  }
+
+  completeExtra(id, data = {}) {
+    if (!this.save.extras) this.save.extras = {};
+    this.save.extras[id] = { ...(this.save.extras[id] || {}), ...data, at: Date.now() };
+    persistSave(this.save, true);
+    return this.save.extras[id];
+  }
+
+  hasExtra(id) {
+    return !!this.save.extras?.[id];
   }
 
   awardStar(gameId, { score = 0, extra = null } = {}) {

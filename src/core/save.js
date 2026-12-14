@@ -10,6 +10,7 @@ export const DEFAULT_SAVE = {
   paintingFull: null,
   paintingName: null,
   garden: [],
+  extras: {},
   settings: { music: true, sfx: true, speech: true, eco: false },
   seenIntro: false,
   festivalSeen: false,
@@ -33,6 +34,7 @@ export function loadSave() {
       stars: { ...base.stars, ...(parsed.stars || {}) },
       best: { ...base.best, ...(parsed.best || {}) },
       settings: { ...base.settings, ...(parsed.settings || {}) },
+      extras: { ...base.extras, ...(parsed.extras || {}) },
       garden: Array.isArray(parsed.garden) ? parsed.garden.slice(0, 60) : [],
     };
     return merged;

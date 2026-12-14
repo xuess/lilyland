@@ -94,6 +94,7 @@ export function openParentTips() {
       <div class="parent-note">
         <b>关于内容：</b>六个小游戏分别练习节奏感、观察力、色彩表达、空间拼装、创造力和反应力。
         没有时间压力，也没有“失败”，每完成一次都会得到一颗星星。
+        集齐六颗星后，心愿树下会解锁一场记忆灯会彩蛋，不影响星星进度。
       </div>
       <div class="parent-note">
         <b>关于安全：</b>乐园完全离线运行，不含广告、付费项目、排行榜或陌生人聊天。
@@ -119,6 +120,7 @@ export function openCollection(app) {
   const total = starCount(app.save);
   const painting = app.save.painting;
   const gardenCount = app.save.garden?.length || 0;
+  const starlightDone = !!app.save.extras?.starlight;
   const m = ui.modal(`
     <div class="modal-head">
       <div class="modal-kicker">MY LILY LAND</div>
@@ -151,23 +153,40 @@ export function openCollection(app) {
         </div>
         <div class="art-label">我的小花园 <span>${gardenCount > 0 ? '美美说很美' : '去种点什么吧'}</span></div>
       </div>
+      <div class="collect-art">
+        <button class="art-img starlight-art" data-collect-starlight>
+          <div class="starlight-art-ic">${total >= 6 ? '🏮' : '🔒'}</div>
+          <div class="starlight-art-text">${starlightDone ? '星光记忆大师' : total >= 6 ? '去心愿树下玩' : '集齐六颗星解锁'}</div>
+        </button>
+        <div class="art-label">星光灯会 <span>${starlightDone ? '特别收藏' : total >= 6 ? '已解锁' : `还差 ${6 - total} 颗星`}</span></div>
+      </div>
     </div>
-    <div class="collection-note">已收集 ${total} / 6 颗星星 · 每一颗都是和朋友们一起度过的时光</div>
+    <div class="collection-note">已收集 ${total} / 6 颗星星 · 每一颗都是和朋友们一起度过的时光${starlightDone ? ' · 星光灯会已点亮' : ''}</div>
     <div class="modal-actions">
       <button class="btn green small" data-close>合上收藏册</button>
     </div>
   `, { className: 'wide' });
   m.card.querySelector('[data-close]').addEventListener('click', () => m.close());
+  m.card.querySelector('[data-collect-starlight]')?.addEventListener('click', () => {
+    if (total < 6) {
+      ui.toast('先和六位朋友各玩一次，灯会才会开门哦', '🏮', 2000);
+      return;
+    }
+    m.close();
+    audio.sfx('tap');
+    setTimeout(() => app.launchGame('starlight'), 150);
+  });
   return m;
 }
 
 export function openMap(app) {
   const total = starCount(app.save);
+  const bonusDone = !!app.save.extras?.starlight;
   const m = ui.modal(`
     <div class="modal-head">
       <div class="modal-kicker">LILY LAND MAP</div>
       <h2>今天想去哪里玩？</h2>
-      <p>六个朋友，六种惊喜。点击朋友，就能直接飞过去。</p>
+      <p>六个朋友，六种惊喜。集齐六颗星后，心愿树下还有一场灯会。</p>
     </div>
     <div class="map-canvas">
       <div class="map-nodes">
@@ -195,6 +214,11 @@ export function openMap(app) {
       <span><i style="background:#d8cfbf"></i> 等你去发现</span>
       <span>⭐ ${total} / 6</span>
     </div>
+    ${total >= 6 ? `<button class="map-bonus" data-starlight>
+      <span class="map-bonus-ic">🏮</span>
+      <span class="map-bonus-text"><b>星光灯会</b><i>六星特别节目 · 翻开灯笼找朋友</i></span>
+      <span class="map-bonus-go">${bonusDone ? '再玩一次' : '去玩'}</span>
+    </button>` : ''}
     <div class="modal-actions">
       <button class="btn ghost small" data-close>在地图上逛逛</button>
     </div>
@@ -206,6 +230,11 @@ export function openMap(app) {
       audio.sfx('tap');
       setTimeout(() => app.launchGame(id), 120);
     });
+  });
+  m.card.querySelector('[data-starlight]')?.addEventListener('click', () => {
+    m.close();
+    audio.sfx('tap');
+    setTimeout(() => app.launchGame('starlight'), 120);
   });
   const close = m.card.querySelector('[data-close]');
   close?.addEventListener('click', () => m.close());

@@ -37,4 +37,11 @@ export const GAMES = {
     signSub: '小队长出发啦', color: '#e0606d', sticker: '勇敢小队长',
     tagline: '反 应 · 冒 险',
   },
+  // Bonus game: unlocked after all six core stars, does not count as a seventh star.
+  starlight: {
+    id: 'starlight', character: 'shan', characterName: '闪闪', area: '心愿树灯会', short: '星光配对',
+    title: '闪闪的星光配对', subtitle: '翻开小灯笼，找到一对好朋友，把心愿树点亮。',
+    signSub: '六星之后的特别灯会', color: '#b8873c', sticker: '星光记忆大师',
+    tagline: '记 忆 · 灯 会', bonus: true,
+  },
 };

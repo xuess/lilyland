@@ -1539,10 +1539,92 @@ export class HubScreen {
         bunting.rotation.y = i * 0.4 - 0.4;
         g.add(bunting);
       }
+      this.buildStarlightTable(g);
+      this.clickables.push(this.makeHitSphere(-4.9, 1.2, 0.9, 1.7, { kind: 'starlight' }));
       this.scene.add(g);
       this.festivalDecor = g;
     }
     this.festivalDecor = g;
+  }
+
+  buildStarlightTable(parent) {
+    const g = new THREE.Group();
+    g.position.set(-4.9, 0, 0.9);
+    const wood = new THREE.MeshStandardMaterial({ color: '#8b5d3e', roughness: 0.92 });
+    const woodDark = new THREE.MeshStandardMaterial({ color: '#6f472e', roughness: 0.95 });
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.4, 0.14, 24), wood);
+    top.position.y = 0.78;
+    top.castShadow = true;
+    top.receiveShadow = true;
+    g.add(top);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 + 0.4;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 0.76, 7), woodDark);
+      leg.position.set(Math.cos(a) * 0.85, 0.38, Math.sin(a) * 0.85);
+      g.add(leg);
+    }
+    const colors = ['#ffcf6b', '#ffb0c2', '#ffe39a', '#a9dcf2', '#c7a6ee', '#ffc58a'];
+    this.starlightLanterns = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.2;
+      const lantern = createLantern({ color: colors[i], scale: 0.32, cord: 0.14, glow: true });
+      lantern.position.set(Math.cos(a) * 1.0, 1.08, Math.sin(a) * 1.0);
+      g.add(lantern);
+      this.starlightLanterns.push(lantern);
+    }
+    const signTex = canvasTexture(360, 140, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255, 243, 210, .95)';
+      roundRect(ctx, 6, 6, w - 12, h - 12, 26);
+      ctx.fill();
+      ctx.strokeStyle = '#d8a24c';
+      ctx.lineWidth = 5;
+      roundRect(ctx, 6, 6, w - 12, h - 12, 26);
+      ctx.stroke();
+      ctx.fillStyle = '#8a5c2e';
+      ctx.textAlign = 'center';
+      ctx.font = '400 42px "ZCOOL KuaiLe", "PingFang SC", sans-serif';
+      ctx.fillText('星光灯会', w / 2, 66);
+      ctx.fillStyle = '#b08a55';
+      ctx.font = '400 19px "PingFang SC", sans-serif';
+      ctx.fillText('翻开两盏 · 找到一对', w / 2, 104);
+    });
+    const sign = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.25, 0.49),
+      new THREE.MeshStandardMaterial({ map: signTex, transparent: true, roughness: 0.85, side: THREE.DoubleSide })
+    );
+    sign.position.set(0, 0.75, 1.02);
+    sign.rotation.x = -0.32;
+    g.add(sign);
+    const labelTex = canvasTexture(520, 190, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255, 246, 220, .96)';
+      roundRect(ctx, 8, 8, w - 16, h - 16, 44);
+      ctx.fill();
+      ctx.strokeStyle = '#d8a24c';
+      ctx.lineWidth = 6;
+      roundRect(ctx, 8, 8, w - 16, h - 16, 44);
+      ctx.stroke();
+      ctx.fillStyle = '#8a5c2e';
+      ctx.textAlign = 'center';
+      ctx.font = '400 54px "ZCOOL KuaiLe", "PingFang SC", sans-serif';
+      ctx.fillText('星光灯会', w / 2, 92);
+      ctx.fillStyle = '#b08a55';
+      ctx.font = '400 24px "PingFang SC", sans-serif';
+      ctx.fillText('点一下 · 翻开两盏灯笼', w / 2, 140);
+    });
+    const floatSign = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: labelTex, transparent: true, depthWrite: false, toneMapped: false,
+    }));
+    floatSign.position.set(0, 2.05, 0);
+    floatSign.scale.set(2.1, 0.77, 1);
+    g.add(floatSign);
+    this.starlightSign = floatSign;
+    const light = new THREE.PointLight('#ffc978', 4.2, 7, 2);
+    light.position.set(0, 1.5, 0);
+    g.add(light);
+    parent.add(g);
+    this.starlightTable = g;
   }
 
   addFestivalLights() {
@@ -1660,7 +1742,7 @@ export class HubScreen {
         <h2 style="font-family:var(--display);font-weight:400;font-size:42px;color:#5d8a43;letter-spacing:2px;margin:4px 0 8px">莉莉兰之星</h2>
         <p style="font-size:14px;line-height:1.8;color:#8b7663;max-width:390px;margin:0 auto">
           六位朋友都和你玩过啦！心愿树长出了一颗会发光的星星花，
-          整座莉莉兰都变成了闪闪亮的星光派对。
+          整座莉莉兰都变成了闪闪亮的星光派对。树下还摆着一桌小灯笼，等你来玩。
         </p>
         <div style="display:flex;justify-content:center;gap:3px;margin:18px 0 4px;flex-wrap:wrap">
           ${GAME_ORDER.map(id => `<div style="width:62px;height:62px;border-radius:50%;overflow:hidden;border:3px solid #ffe9a0;background:#fff;box-shadow:0 3px 0 rgba(180,120,30,.18)">
@@ -1669,13 +1751,20 @@ export class HubScreen {
         </div>
         <div style="font-size:11px;color:#b09a7d;letter-spacing:1px">点点戴上了星光小皇冠</div>
         <div class="modal-actions" style="margin-top:18px">
-          <button class="btn green" data-festival-close>去树下许个愿</button>
+          <button class="btn ghost small" data-festival-close>去树下许个愿</button>
+          <button class="btn green" data-festival-starlight>🏮 去星光灯会</button>
         </div>
       </div>
-    `, { className: 'narrow', closable: true, target: this.layer, onClose: () => {} });
+    `, { className: 'narrow', closable: true, target: this.layer, onClose: () => {
+      if (!this.festivalMode) this.enableFestival({ announce: false });
+    } });
     m.card.querySelector('[data-festival-close]').addEventListener('click', () => {
       m.close();
-      this.enableFestival({ announce: false });
+    });
+    m.card.querySelector('[data-festival-starlight]').addEventListener('click', () => {
+      m.close();
+      audio.sfx('chime', { freq: 760 });
+      setTimeout(() => this.app.launchGame('starlight'), 320);
     });
   }
 
@@ -1832,6 +1921,19 @@ export class HubScreen {
     if (hits.length) {
       const h = hits[0].object.userData;
       if (h.kind === 'zone') { this.handleZoneClick(h.id); return; }
+      if (h.kind === 'starlight') {
+        if (this.launching) return;
+        this.launching = true;
+        this.keys.clear();
+        this.moveTarget = null;
+        ui.hideGuide();
+        audio.sfx('chime', { freq: 760 });
+        this.sparkles.burst(new THREE.Vector3(-4.9, 1.4, 0.9), {
+          count: 30, colors: ['#ffe9a0', '#ffb7c6', '#fff6c8'], speed: 2, upward: 2.6, size: 0.5, life: 1.2,
+        });
+        setTimeout(() => this.app.launchGame('starlight'), 240);
+        return;
+      }
       if (h.kind === 'tree') {
         if (this.festivalMode) this.launchFirework(new THREE.Vector3((Math.random() - 0.5) * 12, 9 + Math.random() * 4, 3));
         else {
@@ -2106,6 +2208,12 @@ export class HubScreen {
     this.sparkles.update(dt);
     this.hearts.update(dt);
     this.miniGarden.update(elapsed);
+    if (this.festivalMode && this.starlightLanterns) {
+      this.starlightLanterns.forEach((lantern, i) => {
+        if (lantern.userData.bodyMat) lantern.userData.bodyMat.emissiveIntensity = 0.55 + Math.sin(elapsed * 2 + i * 1.1) * 0.16;
+      });
+      if (this.starlightSign) this.starlightSign.position.y = 2.05 + Math.sin(elapsed * 1.6) * 0.07;
+    }
     for (const z of this.zones) {
       for (const fn of z.updaters) fn(elapsed);
     }

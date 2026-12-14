@@ -63,6 +63,26 @@ const TRACKS = {
     percussion: false,
     crickets: true,
   },
+  starlight: {
+    bpm: 70,
+    prog: [
+      [60, 64, 67, 72], [57, 60, 64, 67], [53, 57, 60, 65], [55, 59, 62, 67],
+    ],
+    bass: [48, 45, 41, 43],
+    scale: [72, 74, 76, 79, 81, 84, 86, 88],
+    lead: 'bell',
+    motifs: [
+      [0, null, 2, null, 4, null, null, null],
+      [4, null, 3, null, 2, null, null, null],
+      [0, null, 2, 4, null, 5, null, null],
+      [5, null, 4, null, 2, null, 0, null],
+    ],
+    arp: false,
+    padGain: 0.052,
+    leadGain: 0.038,
+    percussion: false,
+    crickets: true,
+  },
   paint: {
     bpm: 88,
     prog: [

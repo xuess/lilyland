@@ -199,16 +199,24 @@ export class MiniGame {
   showResult({
     title = '太棒啦！', sub = '你和朋友一起完成了一件小小的大事。', score = 0, scoreLabel = '本次成绩',
     stats = [], fact = '', newRecord = false, onReplay = null, extraButtons = '',
+    bonus = false, badge = 'A SECRET LIGHT', reward = null,
   }) {
     if (this.resultOpen) return;
     this.resultOpen = true;
     this.finished = true;
-    const result = this.award(score);
-    const { isNew } = result;
-    this.resultData = { ...result, score };
-    audio.sfx(isNew ? 'fanfare' : 'star');
+    let isNew = false;
+    let result = null;
+    if (bonus) {
+      this.resultData = { bonus: true, score };
+      audio.sfx('fanfare');
+    } else {
+      result = this.award(score);
+      isNew = result.isNew;
+      this.resultData = { ...result, score };
+      audio.sfx(isNew ? 'fanfare' : 'star');
+    }
     audio.speak(sub, { pitch: ui.meta(this.meta.character).pitch, rate: 0.94 });
-    ui.confetti(isNew ? 85 : 45);
+    ui.confetti(bonus ? 110 : isNew ? 85 : 45);
     const statHTML = [
       `<div class="result-stat"><b>${score}</b><span>${scoreLabel}</span></div>`,
       ...stats.map(s => `<div class="result-stat"><b>${s.value}</b><span>${s.label}</span></div>`),
@@ -218,11 +226,13 @@ export class MiniGame {
     scrim.innerHTML = `
       <div class="modal-card result-card">
         <div class="result-portrait"><img src="${ui.portrait(this.meta.character)}" alt=""></div>
-        <div class="modal-kicker">${isNew ? 'A NEW LITTLE STAR' : 'PLAYED WITH LOVE'}</div>
+        <div class="modal-kicker">${bonus ? badge : isNew ? 'A NEW LITTLE STAR' : 'PLAYED WITH LOVE'}</div>
         <h2 class="result-title">${title}</h2>
         <p class="result-sub">${sub}</p>
-        <div class="result-stars"><span class="big-star">${starSvg()}</span></div>
-        ${isNew ? `<div class="result-new">${starSvg()} 莉莉兰又亮起了一颗小星星！</div>` : ''}
+        <div class="result-stars">${bonus ? '<span class="result-medal">🏮</span>' : `<span class="big-star">${starSvg()}</span>`}</div>
+        ${bonus
+          ? (reward ? `<div class="result-new">🏮 新收藏：${reward}</div>` : '')
+          : (isNew ? `<div class="result-new">${starSvg()} 莉莉兰又亮起了一颗小星星！</div>` : '')}
         <div class="result-stats">${statHTML}</div>
         ${fact ? `<div class="result-fact">${fact}</div>` : ''}
         ${newRecord ? `<div class="result-new">${icon('trophy')} 刷新了你的最好成绩</div>` : ''}
@@ -250,7 +260,7 @@ export class MiniGame {
       this.app.restartGame(this.id);
     });
     this.onResultShown?.(isNew);
-    return result;
+    return result || this.resultData;
   }
 
   onEscape() {
