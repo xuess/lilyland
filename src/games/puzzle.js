@@ -3,6 +3,7 @@ import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, starSvg, flowerSvg } from '../core/icons.js';
+import { pickNarration } from '../core/narration.js';
 import { createCharacter, CHARACTERS } from '../core/characters.js';
 import {
   createSky, createLights, createIsland, createGrassField, createFlowerField,
@@ -739,7 +740,7 @@ export class PuzzleGame extends MiniGame {
       this.later(() => {
         this.showResult({
           title: '五朵花都开啦！',
-          sub: '粉宝说：你把根、茎、叶和花瓣都送回了家，泥土里开出了五朵会笑的花。',
+          sub: pickNarration('puzzle_result'),
           score: ROUNDS.length,
           scoreLabel: '拼好的花朵',
           stats: [

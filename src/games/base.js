@@ -3,6 +3,7 @@ import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, starSvg } from '../core/icons.js';
 import { GAMES } from './meta.js';
+import { narrationTextsFor } from '../core/narration.js';
 
 function toggleFullscreen() {
   ui.toggleFullscreen();
@@ -27,6 +28,9 @@ export class MiniGame {
     this.bloomRadius = 0.55;
     this.bloomThreshold = 0.85;
     this._timers = [];
+    // Warm every clip this game may say (intro, guides, praise variants) so
+    // the recorded voice starts instantly on the very first tap.
+    audio.preloadNarration(narrationTextsFor(id));
   }
 
   later(fn, ms) {
@@ -173,7 +177,7 @@ export class MiniGame {
       </div>`;
     this.layer.appendChild(scrim);
     const plain = String(description || this.meta.subtitle).replace(/<[^>]+>/g, '');
-    audio.speak(plain, { pitch: ui.meta(this.meta.character).pitch, rate: 0.93 });
+    audio.narrate(plain, { character: this.meta.character, pitch: ui.meta(this.meta.character).pitch, rate: 0.93 });
     const begin = () => {
       if (this.started) return;
       this.started = true;
@@ -234,7 +238,7 @@ export class MiniGame {
       this.resultData = { ...result, score };
       audio.sfx(isNew ? 'fanfare' : 'star');
     }
-    audio.speak(sub, { pitch: ui.meta(this.meta.character).pitch, rate: 0.94 });
+    audio.narrate(sub, { character: this.meta.character, pitch: ui.meta(this.meta.character).pitch, rate: 0.94 });
     ui.confetti(bonus ? 110 : isNew ? 85 : 45);
     const statHTML = [
       `<div class="result-stat"><b>${score}</b><span>${scoreLabel}</span></div>`,

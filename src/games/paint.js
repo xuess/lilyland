@@ -3,6 +3,7 @@ import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, starSvg } from '../core/icons.js';
+import { pickNarration } from '../core/narration.js';
 import { createCharacter, CHARACTERS, createPaintedButterfly } from '../core/characters.js';
 import {
   createSky, createLights, createIsland, createGrassField, createFlowerField,
@@ -1206,7 +1207,7 @@ export class PaintGame extends MiniGame {
     });
     this.later(() => this.showResult({
       title: meta.resultTitle,
-      sub: meta.resultLine,
+      sub: pickNarration(`paint_result_${meta.id}`) || meta.resultLine,
       score: this.strokes,
       scoreLabel: '画下的笔触',
       stats: [

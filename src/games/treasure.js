@@ -3,6 +3,7 @@ import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, starSvg } from '../core/icons.js';
+import { pickNarration } from '../core/narration.js';
 import { createCharacter, CHARACTERS } from '../core/characters.js';
 import {
   createSky, createLights, createIsland, createGrassField, createFlowerField,
@@ -613,7 +614,7 @@ export class TreasureGame extends MiniGame {
     this.later(() => {
       this.showResult({
         title: '黑夜里的星星罐',
-        sub: '闪闪说：你把整片夜空都点亮了，真了不起！',
+        sub: pickNarration('treasure_result'),
         score: 10,
         scoreLabel: '找到的萤火虫',
         stats: [

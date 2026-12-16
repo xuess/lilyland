@@ -22,8 +22,8 @@ export function openSettings(app, { onChanged = null } = {}) {
         <button class="switch ${s.sfx ? 'on' : ''}" data-setting="sfx" aria-label="游戏音效"></button>
       </div>
       <div class="setting-row">
-        <div class="setting-text"><b>朗读提示</b><span>让小虫虫把玩法读给小朋友听</span></div>
-        <button class="switch ${s.speech ? 'on' : ''}" data-setting="speech" aria-label="朗读提示"></button>
+        <div class="setting-text"><b>角色配音</b><span>小虫虫用录好的温柔声音讲话，加载不到时自动改用系统语音</span></div>
+        <button class="switch ${s.speech ? 'on' : ''}" data-setting="speech" aria-label="角色配音"></button>
       </div>
       <div class="setting-row">
         <div class="setting-text"><b>画面质量</b><span>自动保持流畅，想看更细腻的画面可以点这里</span></div>
@@ -98,7 +98,7 @@ export function openParentTips() {
       </div>
       <div class="parent-note">
         <b>关于安全：</b>乐园完全离线运行，不含广告、付费项目、排行榜或陌生人聊天。
-        朗读会自动选择普通话声音；如果听到的是粤语，可以在 iPad 的“设置 → 辅助功能 → 朗读内容 → 声音 → 中文”里下载一个普通话声音，再回到乐园试试。
+        角色的旁白是提前录制好的配音（由小米 MiMo 语音生成，随页面一起提供）；个别设备加载不到时，会自动退回系统普通话语音。如果听到的是粤语，可以在 iPad 的“设置 → 辅助功能 → 朗读内容 → 声音 → 中文”里下载一个普通话声音，再回到乐园试试。
       </div>
       <div class="parent-note">
         <b>用眼提醒：</b>连续游玩 20 分钟后，画面会出现一次温柔的休息提醒。建议和孩子一起看看窗外，让眼睛休息一下。

@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "model": "mimo-v2.5-tts",
+  "promptVersion": "lily-v1",
+  "voices": {
+    "dian": "苏打",
+    "tian": "冰糖",
+    "shan": "茉莉",
+    "fen": "白桦",
+    "juan": "白桦",
+    "mei": "茉莉"
+  },
+  "personas": {
+    "dian": "你是点点，一只勇敢又热心的小瓢虫队长，说话活泼有精神、充满元气，像正带着好朋友出发探险。",
+    "tian": "你是甜甜，一只爱吃蜂蜜的小蜜蜂，声音甜甜软软、带着笑意，像正在分享一块小蛋糕。",
+    "shan": "你是闪闪，一只聪明的小萤火虫，声音温柔安静、从容，带一点夜晚的神秘和微笑感。",
+    "fen": "你是粉宝，一条憨厚的小蚯蚓，说话温和稳重、慢条斯理，特别有耐心，像好朋友在身边慢慢帮忙。",
+    "juan": "你是卷卷，一只慢悠悠的小蜗牛画家，说话轻柔悠然，像一边想一边说，语速比别人慢半拍。",
+    "mei": "你是美美，一只优雅的小蝴蝶花园设计师，说话轻快优雅，总是带着欣赏和赞美的笑意。"
+  },
+  "instruction": {
+    "global": "这段配音是给 2 到 10 岁小朋友听的儿童游戏旁白。吐字清晰、亲切自然，像面对面给小朋友讲故事：不要播音腔、不要拖长音、不要一字一顿。语速轻缓一些，按标点自然停顿：逗号短停，句号和感叹号稍作停顿，但不要出现长时间的空白。",
+    "styles": {
+      "intro": "这一句是在欢迎小朋友来玩一个小游戏，带着期待和一点点兴奋。",
+      "guide": "这一句是在耐心地教小朋友怎么玩，温柔从容，像陪在旁边一起看。",
+      "hint": "这一句是一个小小的悄悄话提示，说得轻一点、慢一点，带一点神秘的微笑。",
+      "praise": "这一句是在由衷地夸奖小朋友，开心、真诚，温度高一点。"
+    }
+  },
+  "lines": {
+    "rhythm_intro": {
+      "character": "tian",
+      "style": "intro",
+      "texts": [
+        "甜甜在蜜糖舞台上等你！蜜糖会顺着藤蔓滑下来，等它碰到花朵时，点一下花朵就行。没有失败，只要跟着音乐摇一摇。"
+      ]
+    },
+    "rhythm_result_s": {
+      "character": "tian",
+      "style": "praise",
+      "texts": ["甜甜说：今天的节拍像星星一样闪闪发光！"]
+    },
+    "rhythm_result_a": {
+      "character": "tian",
+      "style": "praise",
+      "texts": ["甜甜说：今天的节拍甜蜜得刚刚好！"]
+    },
+    "rhythm_result_b": {
+      "character": "tian",
+      "style": "praise",
+      "texts": ["甜甜说：今天的节拍快乐地摇摆！"]
+    },
+    "rhythm_result_c": {
+      "character": "tian",
+      "style": "praise",
+      "texts": ["甜甜说：今天的节拍慢慢来就很好！"]
+    },
+    "rhythm_result_retry": {
+      "character": "tian",
+      "style": "praise",
+      "texts": [
+        "没关系，下次跟着花朵再来一次，甜甜会一直等你。",
+        "甜甜说：没关系，花朵会等你，蜂蜜也会等你，下次再来摇一摇！"
+      ]
+    },
+
+    "treasure_intro": {
+      "character": "shan",
+      "style": "intro",
+      "texts": [
+        "天黑了，十只萤火虫藏进了花园，而且每次躲的地方都不一样。按住屏幕拖动小灯笼，照一照树根、蘑菇、石头和草丛，把发光的小家伙找出来。找到后点一下它们，就能请进星星罐。"
+      ]
+    },
+    "treasure_guide_start": {
+      "character": "shan",
+      "style": "guide",
+      "texts": [
+        "按住屏幕拖动小灯笼，照一照黑黑的地方。树根、蘑菇伞、石头背后……都藏着小光点哦。"
+      ]
+    },
+    "treasure_guide_finale": {
+      "character": "shan",
+      "style": "praise",
+      "texts": [
+        "十颗小星光连在一起，变成了一只发光的星座蝴蝶！你看，黑夜也可以很温柔。"
+      ]
+    },
+    "treasure_hints": {
+      "character": "shan",
+      "style": "hint",
+      "texts": [
+        "大树的手臂上，有谁在打呼噜？",
+        "蘑菇伞下面，最会藏猫猫。",
+        "高高的草丛里，光在一闪一闪。",
+        "大石头背后，藏着一点小金光。",
+        "睡莲叶子上，有一颗会飞的露珠。",
+        "老树桩的旁边，有个小洞透出光来。",
+        "发光的花心里，住着谁？",
+        "树根旁边有一丛蕨叶，别忘了看看。",
+        "玻璃罐子旁边的小木桩，也在发光。",
+        "最高最安静的地方，藏着一只最害羞的萤火虫。",
+        "东边的小蘑菇伞下面，也藏着一点光。",
+        "花园最远的角落，蘑菇在偷偷发光。",
+        "蕨叶像一把小伞，光会从叶子缝里漏出来。",
+        "西边的石头堆后面，暖光一闪一闪。"
+      ]
+    },
+    "treasure_result": {
+      "character": "shan",
+      "style": "praise",
+      "texts": [
+        "闪闪说：你把整片夜空都点亮了，真了不起！",
+        "闪闪说：十只小萤火虫都愿意跟你回家，你就是今晚最亮的小灯笼！",
+        "闪闪说：谢谢你在黑夜里找到每一个小小的光点，夜空记住了你的温柔。"
+      ]
+    },
+
+    "paint_intro": {
+      "character": "juan",
+      "style": "intro",
+      "texts": [
+        "选一位小虫虫朋友——蝴蝶、小瓢虫、小蜜蜂、小蜗牛或者萤火虫，给它涂上喜欢的颜色。打开小镜子，另一边也会一起变漂亮。画好之后，朋友就会带着你的颜色飞起来！"
+      ]
+    },
+    "paint_guide_release": {
+      "character": "juan",
+      "style": "praise",
+      "texts": [
+        "看，你的蝴蝶带着颜色飞起来啦！它要去找一朵最喜欢的花。",
+        "看，你的小瓢虫带着颜色飞起来啦！它要去找一朵最喜欢的花。",
+        "看，你的小蜜蜂带着颜色飞起来啦！它要去找一朵最喜欢的花。",
+        "看，你的小蜗牛带着颜色飞起来啦！它要去找一朵最喜欢的花。",
+        "看，你的萤火虫带着颜色飞起来啦！它要去找一朵最喜欢的花。"
+      ]
+    },
+    "paint_result_butterfly": {
+      "character": "juan",
+      "style": "praise",
+      "texts": ["卷卷说：每一笔都是独一无二的颜色，这只蝴蝶只属于你。"]
+    },
+    "paint_result_ladybug": {
+      "character": "juan",
+      "style": "praise",
+      "texts": ["点点说：小壳上开出了你的颜色，飞起来一定最神气！"]
+    },
+    "paint_result_bee": {
+      "character": "juan",
+      "style": "praise",
+      "texts": ["甜甜说：你给它涂的颜色，闻起来都是甜甜的蜂蜜味！"]
+    },
+    "paint_result_snail": {
+      "character": "juan",
+      "style": "praise",
+      "texts": ["卷卷说：贝壳上的花纹，是只有你才画得出来的风景。"]
+    },
+    "paint_result_firefly": {
+      "character": "juan",
+      "style": "praise",
+      "texts": ["闪闪说：你给它涂的颜色，把整个夜晚都照亮了。"]
+    },
+
+    "puzzle_intro": {
+      "character": "fen",
+      "style": "intro",
+      "texts": [
+        "粉宝把要种的花弄散啦！把根须、花茎、叶子、花瓣和花心拖到虚影里，拼出五朵会笑的花。没有顺序，慢慢来，放错了它会自己跳回去。"
+      ]
+    },
+    "puzzle_guide_round": {
+      "character": "fen",
+      "style": "guide",
+      "texts": [
+        "小雏菊的碎片飞出来啦！把根须、花茎、叶子和花瓣放进发光的虚影里；轻点碎片也可以。",
+        "太阳花的碎片飞出来啦！把根须、花茎、叶子和花瓣放进发光的虚影里；轻点碎片也可以。",
+        "彩虹花的碎片飞出来啦！把根须、花茎、叶子和花瓣放进发光的虚影里；轻点碎片也可以。",
+        "小郁金香的碎片飞出来啦！把根须、花茎、叶子和花瓣放进发光的虚影里；轻点碎片也可以。",
+        "星空花的碎片飞出来啦！把根须、花茎、叶子和花瓣放进发光的虚影里；轻点碎片也可以。"
+      ]
+    },
+    "puzzle_guide_done": {
+      "character": "fen",
+      "style": "praise",
+      "texts": [
+        "小雏菊笑起来啦！下一朵花也想请你帮忙。",
+        "太阳花笑起来啦！下一朵花也想请你帮忙。",
+        "彩虹花笑起来啦！下一朵花也想请你帮忙。",
+        "小郁金香笑起来啦！下一朵花也想请你帮忙。",
+        "五朵花都笑了！这是今天最漂亮的花园。"
+      ]
+    },
+    "puzzle_hints": {
+      "character": "fen",
+      "style": "hint",
+      "texts": [
+        "棕色的小根须，躲在泥土的切面里。",
+        "绿色的花茎，长长的，会把花朵举高高。",
+        "两片叶子像小手，向两边张开。",
+        "花瓣围成一圈，像一条彩色的裙子。",
+        "花心里住着一个小小的笑脸，圆圆的、暖暖的。",
+        "还有一颗小星星，它会落在花朵最上面。",
+        "试试把这块放到发光的虚影里。"
+      ]
+    },
+    "puzzle_result": {
+      "character": "fen",
+      "style": "praise",
+      "texts": [
+        "粉宝说：你把根、茎、叶和花瓣都送回了家，泥土里开出了五朵会笑的花。",
+        "粉宝说：泥土里暖暖的，五朵花都睡进了自己的小被窝，谢谢你！",
+        "粉宝说：你看，花园因为你的帮忙，笑得停不下来啦！"
+      ]
+    },
+
+    "build_intro": {
+      "character": "mei",
+      "style": "intro",
+      "texts": [
+        "这是美美留给你的小花园。选一个宝贝，轻触草地就能种下；拖动它们，还可以重新摆位置。种满以后，蝴蝶朋友就会飞来做客。"
+      ]
+    },
+    "build_guide_start": {
+      "character": "mei",
+      "style": "guide",
+      "texts": [
+        "先从花盆里挑一个宝贝，再点一点草地，它就会长出来。做完之后点“完成花园”，我会来看看！"
+      ]
+    },
+    "build_result_big": {
+      "character": "mei",
+      "style": "praise",
+      "texts": [
+        "美美说：蝴蝶朋友都舍不得走啦，这是今天最热闹的花园！",
+        "美美说：哇，这座花园比我设计的还要漂亮，蝴蝶都想搬进来住啦！"
+      ]
+    },
+    "build_result_cozy": {
+      "character": "mei",
+      "style": "praise",
+      "texts": [
+        "美美说：这座花园会记住你的每一个想法，想种什么都可以。",
+        "美美说：慢慢来，花园最喜欢不着急的小朋友，它等你慢慢变漂亮。"
+      ]
+    },
+
+    "race_intro": {
+      "character": "dian",
+      "style": "intro",
+      "texts": [
+        "点点踩着一片大叶子，要顺着彩虹小溪冲下去啦！左右拖动屏幕躲开木头和水花，点叶子按钮跳过障碍。一路会经过蜜糖花溪、萤光林和彩虹瀑，收集露珠、穿过光环，还能找到金色小花。没有失败，放心出发！"
+      ]
+    },
+    "race_guide_ready": {
+      "character": "dian",
+      "style": "guide",
+      "texts": ["准备好！左右拖动屏幕控制叶子，点右下角的大叶子跳起来。"]
+    },
+    "race_result_s": {
+      "character": "dian",
+      "style": "praise",
+      "texts": ["点点说：像风一样闪亮，这就是今天最棒的冒险！"]
+    },
+    "race_result_a": {
+      "character": "dian",
+      "style": "praise",
+      "texts": ["点点说：勇敢又稳稳的，这就是今天最棒的冒险！"]
+    },
+    "race_result_b": {
+      "character": "dian",
+      "style": "praise",
+      "texts": ["点点说：开开心心，这就是今天最棒的冒险！"]
+    },
+    "race_result_c": {
+      "character": "dian",
+      "style": "praise",
+      "texts": ["点点说：慢慢来也很好，这就是今天最棒的冒险！"]
+    },
+
+    "starlight_intro": {
+      "character": "shan",
+      "style": "intro",
+      "texts": [
+        "六颗星把心愿树点亮啦！闪闪在树下摆了一桌小灯笼。一次翻开两盏，找到一对好朋友，灯笼就会亮起来。没有时间限制，翻错了也没关系。"
+      ]
+    },
+    "starlight_guide_start": {
+      "character": "shan",
+      "style": "guide",
+      "texts": ["一次点开两盏灯笼，找到一对好朋友。翻错了也没关系，灯笼会自己盖回去。"]
+    },
+    "starlight_result": {
+      "character": "shan",
+      "style": "praise",
+      "texts": [
+        "闪闪说：你的记性像灯笼一样亮，六位朋友都记住你啦！",
+        "闪闪说：每一对好朋友都被你找出来了，心愿树今晚特别亮！",
+        "闪闪说：翻错了也没关系，最后你都记住啦，你就是星光记忆大师！"
+      ]
+    },
+
+    "hub_intro": {
+      "character": "dian",
+      "style": "intro",
+      "texts": [
+        "哇！这里就是莉莉兰！我是点点，今天由我带你逛花园。点一下草地，我就会走过去；走到朋友身边，就能一起玩啦。"
+      ]
+    },
+    "hub_welcome": {
+      "character": "dian",
+      "style": "intro",
+      "texts": [
+        "欢迎回到莉莉兰！今天想先去找哪位朋友玩？也可以点右上角的地图，直接飞过去哦。"
+      ]
+    },
+    "hub_star_rhythm": {
+      "character": "tian",
+      "style": "praise",
+      "texts": ["甜甜说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_star_treasure": {
+      "character": "shan",
+      "style": "praise",
+      "texts": ["闪闪说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_star_paint": {
+      "character": "juan",
+      "style": "praise",
+      "texts": ["卷卷说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_star_puzzle": {
+      "character": "fen",
+      "style": "praise",
+      "texts": ["粉宝说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_star_build": {
+      "character": "mei",
+      "style": "praise",
+      "texts": ["美美说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_star_race": {
+      "character": "dian",
+      "style": "praise",
+      "texts": ["点点说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_star_starlight": {
+      "character": "shan",
+      "style": "praise",
+      "texts": ["闪闪说：谢谢你陪我玩！心愿树上又多了一盏小灯笼。"]
+    },
+    "hub_replay_rhythm": {
+      "character": "tian",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    },
+    "hub_replay_treasure": {
+      "character": "shan",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    },
+    "hub_replay_paint": {
+      "character": "juan",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    },
+    "hub_replay_puzzle": {
+      "character": "fen",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    },
+    "hub_replay_build": {
+      "character": "mei",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    },
+    "hub_replay_race": {
+      "character": "dian",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    },
+    "hub_replay_starlight": {
+      "character": "shan",
+      "style": "guide",
+      "texts": ["欢迎回来！还想再玩一次吗？"]
+    }
+  }
+}

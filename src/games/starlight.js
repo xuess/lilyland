@@ -3,6 +3,7 @@ import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon } from '../core/icons.js';
+import { pickNarration } from '../core/narration.js';
 import { createCharacter, CHARACTERS } from '../core/characters.js';
 import { createGreatTree } from '../core/bigprops.js';
 import {
@@ -434,7 +435,7 @@ export class StarlightGame extends MiniGame {
         badge: 'A SECRET LIGHT',
         reward: '星光记忆大师',
         title: '所有的灯笼都亮啦！',
-        sub: '闪闪说：你的记性像灯笼一样亮，六位朋友都记住你啦！',
+        sub: pickNarration('starlight_result'),
         score: this.pairCount * 10,
         scoreLabel: '点亮的小灯笼',
         stats: [

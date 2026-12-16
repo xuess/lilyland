@@ -3,6 +3,7 @@ import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, starSvg, flowerSvg } from '../core/icons.js';
+import { pickNarration } from '../core/narration.js';
 import { createCharacter, CHARACTERS } from '../core/characters.js';
 import {
   createSky, createLights, createIsland, createGrassField, createFlowerField,
@@ -671,7 +672,7 @@ export class BuildGame extends MiniGame {
     this.mei.playEmote('jump');
     this.showResult({
       title: '美美的梦幻花园',
-      sub: this.placed.length >= 10 ? '美美说：蝴蝶朋友都舍不得走啦，这是今天最热闹的花园！' : '美美说：这座花园会记住你的每一个想法，想种什么都可以。',
+      sub: this.placed.length >= 10 ? pickNarration('build_result_big') : pickNarration('build_result_cozy'),
       score: this.placed.length,
       scoreLabel: '件花园宝贝',
       stats: [

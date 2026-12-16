@@ -3,6 +3,7 @@ import { MiniGame } from './base.js';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, starSvg } from '../core/icons.js';
+import { pickNarration } from '../core/narration.js';
 import { createCharacter, CHARACTERS } from '../core/characters.js';
 import {
   createSky, createLights, createIsland, createGrassField, createFlowerField,
@@ -724,7 +725,7 @@ export class RhythmGame extends MiniGame {
     this.later(() => {
       this.showResult({
         title: `甜甜蜜蜜的演奏会 · ${this.grade}`,
-        sub: this.hits > 0 ? `甜甜说：今天的节拍${gradeWord}！` : '没关系，下次跟着花朵再来一次，甜甜会一直等你。',
+        sub: this.hits > 0 ? `甜甜说：今天的节拍${gradeWord}！` : pickNarration('rhythm_result_retry'),
         score: this.score,
         scoreLabel: '蜜糖分',
         stats: [

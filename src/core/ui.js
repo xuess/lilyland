@@ -109,11 +109,11 @@ class UIManager {
       if (onClose) onClose();
     };
     speakBtn?.addEventListener('click', () => {
-      audio.speak(text, { pitch: meta.pitch });
+      audio.narrate(text, { character: key, pitch: meta.pitch });
     });
     closeBtn?.addEventListener('click', (e) => { e.stopPropagation(); doClose(); });
     if (speak) {
-      audio.speak(text, { pitch: meta.pitch });
+      audio.narrate(text, { character: key, pitch: meta.pitch });
     }
     if (autoHide > 0) this.guideTimer = setTimeout(doClose, autoHide * 1000);
     this.guide = wrap;

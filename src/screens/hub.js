@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ui } from '../core/ui.js';
 import { audio } from '../core/audio.js';
 import { icon, LEAFMARK, starSvg } from '../core/icons.js';
+import { narrationTextsFor } from '../core/narration.js';
 import { CHARACTERS, createCharacter } from '../core/characters.js';
 import {
   createSky, createLights, createIsland, createGrassField, createFlowerField,
@@ -1813,6 +1814,8 @@ export class HubScreen {
       if (this.nearZone) this.launchZone(this.nearZone.id);
     });
     ui.bindSoundButtons(layer);
+    // Warm the hub's narration clips (welcome + star lines) in the background.
+    audio.preloadNarration(narrationTextsFor('hub'));
 
     if (this.intro) {
       ui.showGuide({
